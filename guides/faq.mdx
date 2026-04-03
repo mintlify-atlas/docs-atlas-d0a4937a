@@ -1,0 +1,82 @@
+---
+title: "FAQ"
+description: Frequently asked questions about Sniffnet
+---
+
+<AccordionGroup>
+  <Accordion title="Is Sniffnet free?">
+    Yes. Sniffnet is completely free and open-source software, dual-licensed under **MIT OR Apache-2.0**. You are free to use it for personal or commercial purposes at no cost.
+
+    If you find the project valuable, you can support its development through the [GitHub Sponsors page](https://github.com/sponsors/GyulyVGC).
+  </Accordion>
+
+  <Accordion title="What operating systems does Sniffnet support?">
+    Sniffnet is cross-platform and provides pre-built installers for:
+
+    | Platform | Formats |
+    |---|---|
+    | **Windows** | MSI installer (x64, arm64, x86) |
+    | **macOS** | DMG installer (Intel, Apple Silicon) |
+    | **Linux** | AppImage (amd64, arm64, i386, armhf), DEB (amd64, arm64, i386, armhf), RPM (x86_64, aarch64) |
+
+    Alternative installation methods (Homebrew, Cargo, Nix, etc.) are documented in the [Sniffnet Wiki](https://github.com/GyulyVGC/sniffnet/wiki/Alternative-installation-methods).
+  </Accordion>
+
+  <Accordion title="Does Sniffnet require admin or root privileges?">
+    It depends on your platform:
+
+    - **Windows** — the Npcap driver installation requires admin rights, but Sniffnet itself typically runs without elevation after that.
+    - **Linux** — you need either root access or the `cap_net_raw` and `cap_net_admin` capabilities set on the binary:
+      ```bash
+      sudo setcap cap_net_raw,cap_net_admin=eip /path/to/sniffnet
+      ```
+      DEB and RPM packages do this automatically via a post-install script.
+    - **macOS** — on first launch, macOS may prompt you to grant network monitoring permissions. Accept the system dialog to proceed.
+  </Accordion>
+
+  <Accordion title="Does Sniffnet send my data anywhere?">
+    No. Sniffnet is a fully local application — all traffic analysis happens on your own machine and nothing is transmitted externally by default.
+
+    The only network activity Sniffnet may perform is:
+
+    - **Update checks** — a lightweight request to check if a newer version is available. This is optional and only fetches a version number.
+    - **Remote webhook notifications** — outbound HTTP requests to a URL you explicitly configure in the notification settings. This feature is entirely opt-in and only triggers if you set it up.
+  </Accordion>
+
+  <Accordion title="How do I contribute a translation?">
+    Sniffnet has been translated into 23 languages by community contributors. If you'd like to add a new language or improve an existing one, refer to the discussion on [GitHub issue #60](https://github.com/GyulyVGC/sniffnet/issues/60) for current status and instructions on how to contribute a translation.
+  </Accordion>
+
+  <Accordion title="What is the difference between the Overview and Inspect pages?">
+    - **Overview** — shows aggregate statistics about your traffic as a whole: real-time charts of bytes and packets per second, a donut chart of traffic composition, and summaries of the most active hosts, services, and protocols. It is designed for a quick, high-level view of what is happening on your network.
+    - **Inspect** — shows a detailed, searchable, and sortable table of individual connections. You can filter by IP address, port, protocol, domain name, country, and more. Clicking a connection opens a popup with further detail.
+
+    Use Overview for monitoring and Inspect for investigation.
+  </Accordion>
+
+  <Accordion title="Can I capture traffic from a specific app or program?">
+    Process-level tracking (showing which apps are generating traffic) is being introduced in an upcoming release, surfaced directly on the Overview page.
+
+    In the meantime, you can narrow down traffic using **BPF (Berkeley Packet Filter)** rules — for example, filtering by the port number your application uses. BPF filter support was added in v1.4.1.
+  </Accordion>
+
+  <Accordion title="What PCAP file formats are supported?">
+    Sniffnet supports both standard `.pcap` and `.pcapng` file formats for **importing** existing capture files and **exporting** live captures. Import support was added in v1.4.0; export support has been available since v1.3.0.
+  </Accordion>
+
+  <Accordion title="How do I update Sniffnet?">
+    Sniffnet checks for updates automatically at startup and displays an in-app notification banner when a new version is available.
+
+    To update manually, download the latest installer for your platform from the [GitHub Releases page](https://github.com/GyulyVGC/sniffnet/releases) and run it over your existing installation.
+  </Accordion>
+
+  <Accordion title="Where is the configuration file stored?">
+    The configuration file location depends on your operating system and follows the platform's standard application data convention. To print the exact path on your system, run:
+
+    ```bash
+    sniffnet --config-path
+    ```
+
+    This command was added in an upcoming release. On older versions, the path is managed by the [confy](https://docs.rs/confy) library and typically resolves to your user-level application config directory.
+  </Accordion>
+</AccordionGroup>

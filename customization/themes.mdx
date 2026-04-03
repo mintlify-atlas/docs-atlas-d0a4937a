@@ -1,0 +1,82 @@
+---
+title: "Themes"
+description: "Choose from built-in themes or apply a custom theme to personalize Sniffnet's appearance."
+---
+
+Sniffnet ships with a set of built-in themes covering both light and dark variants from popular color palettes. You can also load your own TOML-based custom theme file.
+
+## Switching themes
+
+Open **Settings** and go to the **Appearance** tab. Select a theme from the style dropdown. The change takes effect immediately — no restart required.
+
+## Built-in themes
+
+Each palette comes in a dark and a light variant. The default theme is **A11y Dark**.
+
+<CardGroup cols={2}>
+  <Card title="A11y Dark" icon="moon">
+    Accessibility-optimized dark theme. Designed for legibility with high contrast between background and foreground elements. Default theme. Added in v1.4.0.
+  </Card>
+  <Card title="A11y Light" icon="sun">
+    Accessibility-optimized light theme. Pairs with A11y Dark for users who prefer bright backgrounds. Added in v1.4.0.
+  </Card>
+  <Card title="Dracula Dark" icon="moon">
+    Dark theme based on the popular Dracula color scheme. Rich purples and pinks with a deep background. Added in v1.2.2.
+  </Card>
+  <Card title="Dracula Light" icon="sun">
+    Light variant of the Dracula palette. Added in v1.2.2.
+  </Card>
+  <Card title="Gruvbox Dark" icon="moon">
+    Dark retro groove palette with warm browns and muted earthy tones. Added in v1.2.2.
+  </Card>
+  <Card title="Gruvbox Light" icon="sun">
+    Light variant of the Gruvbox palette. Added in v1.2.2.
+  </Card>
+  <Card title="Nord Dark" icon="moon">
+    Dark arctic color palette inspired by the Nordic landscape. Added in v1.2.2.
+  </Card>
+  <Card title="Nord Light" icon="sun">
+    Light variant of the Nord palette. Added in v1.2.2.
+  </Card>
+  <Card title="Solarized Dark" icon="moon">
+    Dark variant of the classic Solarized palette. Added in v1.2.2.
+  </Card>
+  <Card title="Solarized Light" icon="sun">
+    Light variant of the classic Solarized palette. Added in v1.2.2.
+  </Card>
+  <Card title="Yeti Dark" icon="moon">
+    Dark cool-toned blue palette. One of the original built-in themes since v1.1.0.
+  </Card>
+  <Card title="Yeti Light" icon="sun">
+    Light variant of the Yeti palette. One of the original built-in themes since v1.1.0.
+  </Card>
+</CardGroup>
+
+## Color gradient
+
+In **Settings > Appearance**, you can also choose a color gradient applied to the header, footer, and buttons:
+
+| Option | Description |
+| ------ | ----------- |
+| **None** | No gradient — solid secondary color only (default). |
+| **Mild** | Subtle gradient blending the secondary color with black (dark themes) or white (light themes). |
+| **Wild** | High-contrast gradient blending the secondary and outgoing colors for a bolder look. |
+
+## Scale factor (zoom)
+
+You can resize the entire UI using the scale factor setting in **Settings > Appearance**. This scales all text and widgets proportionally, making Sniffnet usable on high-DPI displays or small screens.
+
+You can also change the zoom level with keyboard shortcuts while the app is running:
+
+| Shortcut | Action |
+| -------- | ------ |
+| `Ctrl` + `+` | Increase zoom |
+| `Ctrl` + `-` | Decrease zoom |
+
+## Custom themes
+
+Want to go beyond the built-in palettes? You can define your own theme using a TOML file.
+
+<Card title="Custom themes" icon="palette" href="/customization/custom-themes">
+  Create and apply your own color theme using a simple TOML configuration file.
+</Card>

@@ -1,0 +1,83 @@
+---
+title: "Traffic filters"
+description: Filter network traffic using Berkeley Packet Filter (BPF) syntax.
+---
+
+Sniffnet supports Berkeley Packet Filter (BPF) expressions for filtering traffic at the capture level. BPF filters are applied by the underlying `libpcap` library before any packet reaches Sniffnet's parser, so only matching packets are processed and counted.
+
+<Warning>
+An invalid BPF expression will prevent the capture from starting. Double-check your syntax before clicking Start.
+</Warning>
+
+## How BPF filters work
+
+BPF is the industry-standard filtering language used by tools such as `tcpdump` and Wireshark. Filters are written as text expressions that describe which packets to keep. Everything else is discarded at the kernel level.
+
+Because filtering happens before packet parsing, BPF filters affect **all views** — the Overview page charts, the Inspect page table, and any PCAP export will contain only the packets that match the filter.
+
+## Applying a filter
+
+<Steps>
+  <Step title="Open the filter panel">
+    On the initial page (before starting a capture), click the filter toggle or expand the filter section. The BPF input field will appear.
+  </Step>
+  <Step title="Enter your BPF expression">
+    Type a valid BPF expression into the input field. The field shows the current active filter if one is already saved.
+  </Step>
+  <Step title="Start the capture">
+    Click Start. Sniffnet validates the expression against the selected adapter. If the expression is invalid, an error is shown and the capture does not start.
+  </Step>
+</Steps>
+
+## Common BPF examples
+
+```bash
+# Capture only TCP traffic
+tcp
+
+# Capture only HTTP traffic
+tcp port 80
+
+# Capture only HTTPS traffic
+tcp port 443
+
+# Capture only DNS queries and responses
+udp port 53
+
+# Capture traffic to or from a specific host
+host 8.8.8.8
+
+# Capture traffic from a specific source
+src host 192.168.1.10
+
+# Capture traffic to a specific destination port
+dst port 443
+
+# Exclude SSH traffic (useful when monitoring a remote machine)
+not port 22
+
+# Combine multiple conditions
+tcp and not port 22
+
+# Capture traffic on a range of ports
+tcp portrange 8000-9000
+
+# Capture only ICMP traffic
+icmp
+```
+
+<Tip>
+Use `not port 22` to exclude SSH traffic when capturing on a remote machine. Without this filter, your own SSH session will appear in the capture and inflate the traffic statistics.
+</Tip>
+
+## Linux: monitoring the `any` interface
+
+On Linux, Sniffnet supports the special `any` network interface, which captures traffic on all adapters simultaneously. This requires the `Linux SLL` (Linux cooked sockets) link type, which was added in **v1.4.1**.
+
+To use it, select `any` as the adapter on the initial page. BPF filters work normally when capturing on `any`.
+
+## Filter persistence
+
+The BPF expression you enter is saved as part of the application configuration. It will be restored the next time you open Sniffnet, so you do not need to retype it for repeated captures.
+
+To remove an active filter, clear the input field and restart the capture.

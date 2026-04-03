@@ -1,0 +1,147 @@
+---
+title: "CLI arguments"
+description: "Control Sniffnet from the command line with flags to automate captures and manage configuration"
+---
+
+Sniffnet accepts several command-line arguments that let you automate captures, inspect configuration, and manage settings without opening the GUI.
+
+<Note>
+Run `sniffnet --help` to see all available options along with their current defaults as read from your saved configuration.
+</Note>
+
+---
+
+## Arguments
+
+### `--adapter` / `-a`
+
+Start capturing immediately from the specified network adapter, skipping the initial adapter-selection screen.
+
+```
+sniffnet --adapter [<NAME>]
+```
+
+- If `<NAME>` is provided, Sniffnet uses that adapter name. The name must match exactly what your OS reports (e.g., `eth0`, `Wi-Fi`, `en0`).
+- If the flag is passed **without** a value, Sniffnet uses the adapter that was last configured and saved in your settings.
+- If the adapter name is not found, Sniffnet returns a PCAP error instead of silently falling back.
+
+<CodeGroup>
+
+```bash Linux / macOS
+# Start capturing on a specific interface
+sniffnet --adapter eth0
+
+# Start capturing on the default saved adapter
+sniffnet --adapter
+```
+
+```bash Windows
+# Adapter names on Windows often contain spaces — quote them
+sniffnet --adapter "Wi-Fi"
+sniffnet -a "Ethernet"
+
+# Use the previously saved default adapter
+sniffnet -a
+```
+
+</CodeGroup>
+
+<Note>
+Added in **v1.3.2**.
+</Note>
+
+---
+
+### `--config-path` / `-c`
+
+Print the absolute path of Sniffnet's configuration file and exit. Useful for locating the file to back it up, inspect it, or share it.
+
+```bash
+sniffnet --config-path
+```
+
+This flag is **exclusive**: it cannot be combined with any other argument.
+
+**Example output:**
+
+```text
+/home/alice/.config/sniffnet/conf.toml
+```
+
+<CodeGroup>
+
+```bash Linux / macOS
+sniffnet --config-path
+sniffnet -c
+```
+
+```powershell Windows
+sniffnet --config-path
+sniffnet -c
+```
+
+</CodeGroup>
+
+<Note>
+Added in the upcoming release.
+</Note>
+
+---
+
+### `--restore-default` / `-r`
+
+Restore all application settings to their factory defaults and exit. This resets every field in the configuration file — including window position, selected adapter, notifications, themes, and MMDB paths — to the values they would have on a fresh install.
+
+```bash
+sniffnet --restore-default
+```
+
+This flag is **exclusive**: it cannot be combined with any other argument.
+
+<Warning>
+This operation is irreversible. Back up your configuration file first if you want to preserve your current settings. Use `sniffnet --config-path` to locate it.
+</Warning>
+
+<CodeGroup>
+
+```bash Linux / macOS
+sniffnet --restore-default
+sniffnet -r
+```
+
+```powershell Windows
+sniffnet --restore-default
+sniffnet -r
+```
+
+</CodeGroup>
+
+---
+
+### `--logs` / `-l` *(Windows only)*
+
+Open the log file from the most recent application run using the system file explorer. Logs capture both `stdout` and `stderr` output and are automatically truncated at the start of each new run.
+
+```powershell
+sniffnet --logs
+sniffnet -l
+```
+
+This flag is **exclusive** and is only available on **Windows release builds**. It is not present in debug builds or on other platforms.
+
+<Note>
+Added in **v1.3.2** (Windows log redirection).
+</Note>
+
+---
+
+## Quick reference
+
+| Argument | Short | Exclusive | Platform | Description |
+|---|---|---|---|---|
+| `--adapter [<NAME>]` | `-a` | No | All | Start capture from the given adapter immediately |
+| `--config-path` | `-c` | Yes | All | Print configuration file path and exit |
+| `--restore-default` | `-r` | Yes | All | Reset all settings to defaults and exit |
+| `--logs` | `-l` | Yes | Windows only | Open the latest log file |
+| `--help` | `-h` | — | All | Print help information |
+| `--version` | `-V` | — | All | Print the application version |

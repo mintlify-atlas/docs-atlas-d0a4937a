@@ -1,0 +1,100 @@
+---
+title: "Custom themes"
+description: "Create and apply your own color themes using TOML configuration files."
+---
+
+Sniffnet lets you define a fully custom color theme by writing a TOML file with six color values. Once created, point Sniffnet to the file in Settings and the theme loads instantly.
+
+## Theme file format
+
+A custom theme file is a plain TOML file with exactly six color fields. All colors are expressed as RGB or RGBA hexadecimal strings.
+
+```toml custom-theme.toml
+# All colors are in RGB/RGBA hexadecimal.
+primary = "#303446"       # Background color
+secondary = "#a6d189"     # Header, footer, and incoming connections color
+outgoing = "#f4b8e4"      # Outgoing connections color
+text_body = "#c6d0f5"     # Body text color
+text_headers = "#232634"  # Header and footer text color
+starred = "#e5c890aa"     # Favorites star color (supports alpha channel)
+```
+
+### Color fields
+
+| Field | Description |
+| ----- | ----------- |
+| `primary` | Main background color. Should be a neutral tone. |
+| `secondary` | Color used for the header, footer, incoming connections, button borders, and radio selections. |
+| `outgoing` | Color used to represent outgoing network connections. Should contrast with `secondary`. |
+| `text_body` | Text color for the main body content. Must contrast strongly with `primary`. |
+| `text_headers` | Text color used in the header and footer. Must contrast strongly with `secondary`. Use black or white. |
+| `starred` | Color of the favorites star icon. Supports an optional alpha channel for transparency. |
+
+<Note>
+  The `starred` field is the only field that accepts an RGBA value (8-digit hex). All other fields must be RGB (6-digit hex). For example, `#e5c890aa` sets the star color to gold at roughly 67% opacity.
+</Note>
+
+<Tip>
+  For best results, `secondary` and `outgoing` should be complementary or contrasting colors. `text_headers` should be black or white to ensure readability against the `secondary` background.
+</Tip>
+
+## Example themes
+
+The following themes are bundled with Sniffnet as reference examples:
+
+<CodeGroup>
+
+```toml catppuccin.toml
+# all colors are in RGB/RGBA hexadecimal.
+primary = "#303446"           # background color
+secondary = "#a6d189"         # header, footer, and incoming connections color
+outgoing = "#f4b8e4"          # outgoing connections color
+text_body = "#c6d0f5"         # body text color
+text_headers = "#232634"      # header and footer text color
+starred = "#e5c890aa"         # favorites' star color
+```
+
+```toml deep_cosmos.toml
+primary = "#150b37"
+secondary = "#8C19FF"
+outgoing = "#1061EB"
+text_body = "#BEDDFF"
+text_headers = "#150b37"
+starred = "#FF8000aa"
+```
+
+```toml deep_sea.toml
+primary = "#1c315e"
+secondary = "#088295"
+outgoing = "#fefc86"
+text_body = "#ffffff"
+text_headers = "#000000"
+starred = "#f5c22777"
+```
+
+</CodeGroup>
+
+## Applying a custom theme
+
+<Steps>
+  <Step title="Create your TOML file">
+    Create a new file with a `.toml` extension and fill in the six color fields as shown above. Save it anywhere on your filesystem.
+  </Step>
+  <Step title="Open Settings">
+    Launch Sniffnet and click the **Settings** icon to open the settings panel.
+  </Step>
+  <Step title="Go to the Appearance tab">
+    Navigate to the **Appearance** tab within Settings.
+  </Step>
+  <Step title="Select your theme file">
+    In the style section, choose **Custom** and then browse to your `.toml` file. Sniffnet will load the theme immediately.
+  </Step>
+</Steps>
+
+<Note>
+  If the TOML file is invalid or missing required fields, Sniffnet will fall back to the default theme. Check that all six fields are present and that each value is a valid hex color string starting with `#`.
+</Note>
+
+## Community themes
+
+The Sniffnet community shares custom themes on GitHub. You can find and contribute themes by visiting the [Sniffnet GitHub repository](https://github.com/GyulyVGC/sniffnet). The bundled themes (`catppuccin.toml`, `deep_cosmos.toml`, `deep_sea.toml`) in the `resources/themes/` directory serve as starting points.

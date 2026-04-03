@@ -1,0 +1,61 @@
+---
+title: "Introduction"
+description: "Sniffnet is a free, open-source desktop application for monitoring your Internet traffic in real time — cross-platform, intuitive, and built for everyone."
+---
+
+Sniffnet lets you see exactly what your computer is doing on the network. It captures live traffic from any network adapter, classifies connections by protocol and service, resolves hostnames and ASNs, pinpoints remote hosts on a world map, and alerts you when traffic crosses thresholds you define — all inside a clean, responsive GUI.
+
+It is completely free and open-source (licensed under **MIT OR Apache-2.0**), runs on **Windows**, **macOS**, and **Linux**, and requires no networking expertise to use.
+
+**Current version:** 1.4.2 &nbsp;·&nbsp; [View on GitHub](https://github.com/GyulyVGC/sniffnet)
+
+## Who is it for?
+
+- **Developers** — debug which hosts your app talks to, inspect headers and payloads, reproduce issues with PCAP exports.
+- **Security researchers** — detect unexpected outbound connections, monitor for blacklisted IPs, set up webhook alerts on suspicious events.
+- **Everyday users** — see which services are consuming bandwidth, keep an eye on traffic while working in other apps, understand your home network at a glance.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Overview page" icon="chart-line" href="/features/overview-page">
+    Live traffic charts, a donut chart of overall statistics, and a map of remote host locations — all updated in real time.
+  </Card>
+  <Card title="Inspect page" icon="magnifying-glass" href="/features/inspect-page">
+    Search, sort, and drill into every active network connection. Filter by address, protocol, service, country, or ASN.
+  </Card>
+  <Card title="Notifications" icon="bell" href="/features/notifications">
+    Get notified by sound or webhook when traffic volume, favorite hosts, remote connections, or blacklisted IPs trigger a rule you define.
+  </Card>
+  <Card title="Filters" icon="filter" href="/features/filters">
+    Narrow captures to exactly the traffic you care about using BPF expressions and graphical host filters.
+  </Card>
+  <Card title="PCAP import & export" icon="file-import" href="/features/pcap-import-export">
+    Export ongoing captures to PCAP files for later analysis, or import existing PCAP files to review past traffic.
+  </Card>
+  <Card title="Thumbnail mode" icon="window-minimize" href="/features/overview-page">
+    Collapse Sniffnet to a compact overlay so you can keep an eye on live charts without leaving your current window.
+  </Card>
+</CardGroup>
+
+## Under the hood
+
+| Component | Detail |
+|---|---|
+| Language | Rust |
+| GUI framework | [iced](https://github.com/iced-rs/iced) 0.14 |
+| Packet capture | [pcap](https://crates.io/crates/pcap) / libpcap / Npcap |
+| Geolocation & ASN | [MaxMind](https://www.maxmind.com) databases (MMDB) |
+| License | MIT OR Apache-2.0 |
+
+Sniffnet identifies **6 000+ upper-layer services**, protocols, trojans, and worms using a built-in service database, and resolves domain names and ASNs for every remote host it sees.
+
+## Supported platforms
+
+| Platform | Architectures |
+|---|---|
+| Windows | x64, arm64, x86 |
+| macOS | Intel (x86_64), Apple Silicon (arm64) |
+| Linux | amd64, arm64, i386, armhf |
+
+Ready to get going? Head to the [Installation](/installation) page to download Sniffnet for your platform.

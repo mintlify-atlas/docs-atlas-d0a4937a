@@ -1,0 +1,81 @@
+---
+title: "Inspect page"
+description: Search and explore individual network connections in real time.
+---
+
+The Inspect page shows a live table of every connection captured since the current session started. Each row represents a unique source/destination address-port pair and is updated continuously as new packets arrive. Use the column filters and additional filter controls to narrow down exactly what you are looking for.
+
+## Connection table
+
+The table has seven columns:
+
+| Column | Description |
+|--------|-------------|
+| Address (src) | Source IP address |
+| Port (src) | Source transport port, or `—` for protocols without ports |
+| Address (dst) | Destination IP address |
+| Port (dst) | Destination transport port, or `—` for protocols without ports |
+| Protocol | Transport or network protocol (TCP, UDP, ICMP, ARP, …) |
+| Service | Upper-layer service or protocol identified on that port (e.g. HTTPS, DNS) |
+| Data | Total bytes, bits, or packets transferred, sortable ascending or descending |
+
+Rows are color-coded by traffic direction: incoming connections use one color and outgoing connections use another, matching the chart colors on the Overview page.
+
+Up to 30 results are shown per page. Navigation arrows and a results counter appear at the bottom of the table. An aggregate row above the navigation shows the total data for all results matching the current filters.
+
+## Filtering connections
+
+### Column filters
+
+Each column (except Data) has a text input directly beneath its header. Type any value to filter rows. The table updates immediately.
+
+**Search prefixes:**
+
+| Prefix | Behavior | Example |
+|--------|----------|---------|
+| _(none)_ | Show entries that **contain** the value | `443` |
+| `!` | Show entries that do **not contain** the value | `!443` |
+| `!=` | Show entries that are **not equal to** the value | `!=TCP` |
+
+### Additional filters
+
+A filter bar above the table provides extra controls:
+
+- **Blacklisted only** — toggle to show only connections from IPs on your custom blacklist.
+- **Favorites only** — toggle to show only connections from hosts you have starred.
+- **Country** — dropdown to filter by the remote host's country.
+- **Domain** — dropdown to filter by resolved domain name.
+- **ASN** — dropdown to filter by Autonomous System name.
+- **Program** — dropdown to filter by the local program generating the traffic.
+
+All filters can be active at the same time. A "clear all filters" button appears when any filter is set.
+
+## Inspecting a connection
+
+<Steps>
+  <Step title="Open the Inspect page">
+    Click the **Inspect** tab at the top of the application while a capture is running.
+  </Step>
+  <Step title="Locate the connection">
+    Use the column filters or additional filter controls to narrow down the list. For example, type `443` in the destination port column to see only HTTPS traffic.
+  </Step>
+  <Step title="Click a row">
+    Click any connection row to open the **Connection details** panel. It shows full information including the resolved domain name, country, ASN, whether the host is a favorite or blacklisted, and the complete traffic breakdown.
+  </Step>
+  <Step title="Copy or act on the data">
+    From the connection details panel you can copy IP addresses to the clipboard, mark the host as a favorite, or open a search pre-filtered to that host.
+  </Step>
+</Steps>
+
+## Favorites and blacklists
+
+- **Star icon (favorites)** — click the star on a host in the Overview page, or use the connection details panel, to mark it as a favorite. Favorites appear highlighted and can trigger a notification whenever traffic is detected from them.
+- **Forbidden icon (blacklisted)** — hosts matching IPs in your custom blacklist are tagged automatically. Toggle the blacklisted-only filter to audit suspicious traffic quickly.
+
+## Bogon and reserved addresses
+
+Sniffnet tags IP addresses that fall within unassigned or reserved ranges (bogon addresses). These are identified in the connection details panel so you can spot unusual local or loopback traffic at a glance.
+
+## Sorting
+
+Click the sort arrow in the **Data** column header to toggle between ascending and descending order. The sort applies across all pages of results, not just the visible page.

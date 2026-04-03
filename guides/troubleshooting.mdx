@@ -1,0 +1,94 @@
+---
+title: "Troubleshooting"
+description: Solutions for common issues when installing or running Sniffnet
+---
+
+<AccordionGroup>
+  <Accordion title="Missing libpcap / Npcap error on launch">
+    The most common cause of startup errors is a missing or incomplete packet capture library.
+
+    - **Windows** — install Npcap from [npcap.com](https://npcap.com). Make sure to check **"Install Npcap in WinPcap API-compatible Mode"** during setup.
+    - **macOS** — libpcap ships with the OS. If you see a permission error, see the macOS section below.
+    - **Linux** — install `libpcap-dev` (or `libpcap0.8`) via your package manager.
+
+    See the [Required dependencies](/guides/required-dependencies) guide for full platform-specific instructions.
+  </Accordion>
+
+  <Accordion title="Rendering problems: black icons, missing gradients, visual glitches">
+    Sniffnet uses [iced](https://github.com/iced-rs/iced) with the `wgpu` GPU renderer by default. On older hardware or systems with outdated GPU drivers, `wgpu` can produce visual artifacts such as:
+
+    - Icons appearing completely black
+    - Color gradients not rendering
+    - Interface elements flickering or misaligned
+
+    **Solution:** switch to the `tiny-skia` CPU-based software renderer, which works reliably on every environment:
+
+    ```bash
+    ICED_BACKEND=tiny-skia sniffnet
+    ```
+
+    To make this permanent:
+
+    - **Linux / macOS** — add `export ICED_BACKEND=tiny-skia` to your shell profile (e.g. `~/.bashrc` or `~/.zshrc`).
+    - **Windows** — add `ICED_BACKEND` as a system environment variable with value `tiny-skia` via **System Properties → Environment Variables**.
+  </Accordion>
+
+  <Accordion title="No network adapters shown in the adapter selection screen">
+    If the adapter list is empty or Sniffnet shows an error when trying to list interfaces:
+
+    1. **Check that the capture library is installed.** Follow the [Required dependencies](/guides/required-dependencies) guide for your OS.
+    2. **Linux — check permissions.** Either run Sniffnet as root (`sudo sniffnet`) or grant it the required capabilities:
+       ```bash
+       sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/sniffnet
+       ```
+    3. **Windows — verify Npcap mode.** Uninstall and reinstall Npcap, ensuring the **WinPcap API-compatible mode** option is enabled.
+  </Accordion>
+
+  <Accordion title="App won't start or crashes immediately on startup">
+    Try the following steps in order:
+
+     1. **Check the log file (Windows).** On Windows, stdout and stderr are redirected to a log file. Run Sniffnet from a terminal with:
+       ```bash
+       sniffnet --logs
+       ```
+       This opens the log file from the most recent run directly in File Explorer, so you can inspect it for error messages.
+
+    2. **Restore default settings.** A corrupted configuration file can prevent the app from starting:
+       ```bash
+       sniffnet --restore-default
+       ```
+
+    3. **Try the software renderer.** GPU initialisation failures can cause an immediate crash. Set:
+       ```bash
+       ICED_BACKEND=tiny-skia sniffnet
+       ```
+
+    4. **Reinstall dependencies.** If none of the above helps, reinstall the platform-specific dependencies described in the [Required dependencies](/guides/required-dependencies) guide.
+  </Accordion>
+
+  <Accordion title="Capture seems stuck or shows no traffic">
+    If Sniffnet starts successfully but shows zero packets or traffic:
+
+    1. **Check the selected adapter.** Make sure you selected the network interface that is actively in use. If you are on Wi-Fi, select the Wi-Fi adapter, not Ethernet.
+    2. **Check active BPF filters.** If a Berkeley Packet Filter is active, it may be filtering out all traffic on your current connection. Remove or adjust the filter.
+    3. **Pause and resume the capture.** Available in v1.4.2+, pausing and resuming can reset a stalled capture session. Use the pause/resume button in the toolbar.
+    4. **Try a different adapter.** Some virtual or loopback adapters produce no traffic by default. Try selecting a physical network interface.
+  </Accordion>
+
+  <Accordion title="App crashes with 'Unknown adapter name' when using --adapter flag">
+    When you pass an adapter name via `--adapter`, Sniffnet forwards it directly to the PCAP library. If the name does not exactly match an available adapter, Sniffnet returns a PCAP error and exits.
+
+    **To fix this:**
+
+    1. Launch Sniffnet without the `--adapter` flag to see the full list of detected adapters.
+    2. Copy the adapter name exactly as shown (including capitalisation and any special characters).
+    3. Re-run with the exact name:
+       ```bash
+       sniffnet --adapter "eth0"
+       ```
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  If your issue isn't listed here, open an issue on GitHub and include your OS, Sniffnet version, and any error messages you see: [https://github.com/GyulyVGC/sniffnet/issues](https://github.com/GyulyVGC/sniffnet/issues)
+</Note>

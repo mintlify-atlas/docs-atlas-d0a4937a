@@ -1,0 +1,103 @@
+---
+title: "Notifications"
+description: Set up custom alerts when defined network events occur.
+---
+
+Sniffnet can alert you when specific network events happen. Notifications are shown in the **Notifications** tab (the bell icon) and can optionally play a sound. Up to 30 notifications are kept in the log; older ones are discarded automatically.
+
+<Note>
+Notification settings are found in **Settings > Notifications**. Open Settings from the gear icon in the application header.
+</Note>
+
+## Volume
+
+A volume slider (0–100) controls the playback level for all notification sounds. The default is 50.
+
+## Available sounds
+
+| Sound | Default for |
+|-------|-------------|
+| Gulp | Data threshold |
+| Pop | Favorite host |
+| Swhoosh | IP blacklist |
+| None | Silent (no audio) |
+
+Each notification type lets you choose any of these sounds independently.
+
+## Notification types
+
+<AccordionGroup>
+  <Accordion title="Data notification">
+    Triggers when the total traffic rate (bytes, bits, or packets per second) exceeds a threshold you define.
+
+    **Configuration:**
+    - **Data representation** — choose whether the threshold applies to bytes, bits, or packets.
+    - **Threshold** — enter a numeric value. You can append a suffix to set the unit:
+      - No suffix → raw bytes (or packets)
+      - `k` or `K` → kilobytes (×1,000)
+      - `m` or `M` → megabytes (×1,000,000)
+      - `g` or `G` → gigabytes (×1,000,000,000)
+    - **Sound** — choose Gulp, Pop, Swhoosh, or None.
+
+    When the threshold is exceeded, a notification card appears showing the timestamp, the threshold value, and an expandable breakdown of the top hosts and services that contributed to the spike.
+
+    **Example thresholds:**
+
+    ```text
+    500k    # 500 KB/s
+    10m     # 10 MB/s
+    1g      # 1 GB/s
+    1000    # 1000 packets/s (when using Packets mode)
+    ```
+  </Accordion>
+
+  <Accordion title="Favorite notification">
+    Triggers when traffic is detected from a host you have marked as a favorite (starred).
+
+    **Configuration:**
+    - **Active** — toggle on or off.
+    - **Sound** — choose Gulp, Pop, Swhoosh, or None. Default is Pop.
+
+    When triggered, the notification card shows the timestamp, the host's domain name or IP address, country flag, and traffic data.
+
+    To mark a host as a favorite, click the star icon next to it on the Overview page or in the connection details panel on the Inspect page.
+  </Accordion>
+
+  <Accordion title="IP blacklist notification">
+    Triggers when traffic is detected from an IP address that appears on your custom blacklist.
+
+    **Configuration:**
+    - **Active** — toggle on or off.
+    - **Sound** — choose Gulp, Pop, Swhoosh, or None. Default is Swhoosh.
+
+    The notification card shows the timestamp, the matched IP address, and the host information where available.
+
+    Custom IP blacklists are configured under **Settings > General** (the IP blacklist path field). You can supply your own list of IP addresses to monitor. See [IP blacklist](/configuration/ip-blacklist) for setup instructions.
+  </Accordion>
+
+  <Accordion title="Remote notifications (webhook)">
+    Sends an HTTP request to a URL of your choice whenever any of the above notification types fires. This lets you forward alerts to external services such as a webhook endpoint, home automation system, or logging pipeline.
+
+    **Configuration:**
+    - **Active** — toggle on or off.
+    - **URL** — the full HTTP or HTTPS URL to send the request to. Leave blank to disable even when toggled on.
+
+    Remote notifications were added in **v1.4.2**.
+
+    <Info>
+    Remote notifications are sent in addition to the in-app notification. Enabling remote notifications does not replace the local notification log.
+    </Info>
+  </Accordion>
+</AccordionGroup>
+
+## Notification log
+
+The **Notifications** tab displays the log of fired notifications in reverse-chronological order (most recent first). Each card shows:
+
+- A timestamp
+- The notification type (data threshold, favorite, or blacklisted)
+- Relevant traffic data and host information
+
+For data threshold notifications, an expand button reveals the top contributing hosts and services at the moment the threshold was exceeded.
+
+Use the trash icon on the right side of the log to clear all notifications at once.

@@ -1,0 +1,86 @@
+---
+title: "Required dependencies"
+description: Install the system libraries required by Sniffnet before your first launch
+---
+
+Sniffnet relies on native packet capture libraries that must be present on your system before the application can run. The required libraries vary by operating system — follow the instructions for your platform below.
+
+<Tabs>
+  <Tab title="Windows">
+    Windows does not ship with a packet capture driver. You need to install **Npcap**, a free and actively maintained driver that provides the WinPcap-compatible API that Sniffnet uses.
+
+    <Steps>
+      <Step title="Download Npcap">
+        Go to [npcap.com](https://npcap.com) and download the latest Npcap installer.
+
+        <Note>
+          Npcap is free for personal use. A commercial redistribution license is available for enterprise deployments.
+        </Note>
+      </Step>
+      <Step title="Run the installer">
+        Launch the downloaded `.exe` installer and proceed through the setup wizard.
+      </Step>
+      <Step title="Enable WinPcap API-compatible mode">
+        On the installer options screen, check the box labeled **"Install Npcap in WinPcap API-compatible Mode"**. This is required for Sniffnet to detect the driver correctly.
+      </Step>
+      <Step title="Complete the installation">
+        Click **Install** and wait for the process to finish.
+      </Step>
+      <Step title="Restart if prompted">
+        Some systems require a restart to fully activate the network driver. Restart your machine if the installer recommends it, then launch Sniffnet.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="macOS">
+    macOS ships with **libpcap** pre-installed as part of the system. No additional packages are required.
+
+    Simply download and run the Sniffnet `.dmg` installer — it should work out of the box.
+
+    <Note>
+      On first launch, macOS may prompt you to grant network access or monitoring permissions. Accept the prompt to allow Sniffnet to capture traffic. If you see a permission denied error, try running Sniffnet with administrator privileges or check **System Settings → Privacy & Security** for any blocked network access.
+    </Note>
+  </Tab>
+
+  <Tab title="Linux">
+    Linux requires a few runtime libraries for packet capture, audio notifications, and font rendering. The exact package names differ by distribution.
+
+    <CodeGroup>
+      ```bash Debian / Ubuntu
+      sudo apt install libpcap-dev libasound2 libfontconfig1
+      ```
+
+      ```bash Fedora / RHEL / CentOS
+      sudo dnf install libpcap alsa-lib fontconfig
+      ```
+
+      ```bash Arch Linux
+      sudo pacman -S libpcap alsa-lib fontconfig
+      ```
+    </CodeGroup>
+
+    ### Packet capture permissions
+
+    Raw packet capture on Linux requires elevated privileges. You have two options:
+
+    **Option 1 — Set capabilities (recommended)**
+
+    Grant Sniffnet the specific capabilities it needs without running the entire app as root:
+
+    ```bash
+    sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/sniffnet
+    ```
+
+    **Option 2 — Run as root**
+
+    ```bash
+    sudo sniffnet
+    ```
+
+    Running as root works but is not recommended for day-to-day use.
+
+    <Note>
+      If you installed Sniffnet via the **DEB** or **RPM** package, the `setcap` command is run automatically by the post-install script — no manual step is needed.
+    </Note>
+  </Tab>
+</Tabs>

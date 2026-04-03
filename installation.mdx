@@ -1,0 +1,107 @@
+---
+title: "Installation"
+description: "Download and install Sniffnet on Windows, macOS, or Linux. Installers are available for every major architecture."
+---
+
+All installers are available on the [GitHub releases page](https://github.com/GyulyVGC/sniffnet/releases/latest). The links below download the latest release directly.
+
+<Note>
+  Sniffnet requires platform-specific packet-capture dependencies to function. Install them before launching the application. See [Required dependencies](/guides/required-dependencies) for step-by-step instructions for your operating system.
+</Note>
+
+<Tabs>
+  <Tab title="Windows">
+    Download the MSI installer for your CPU architecture:
+
+    | Architecture | Download |
+    |---|---|
+    | x64 (most PCs) | [Sniffnet\_Windows\_x64.msi](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_Windows_x64.msi) |
+    | ARM64 | [Sniffnet\_Windows\_arm64.msi](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_Windows_arm64.msi) |
+    | x86 (32-bit) | [Sniffnet\_Windows\_x86.msi](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_Windows_x86.msi) |
+
+    Run the downloaded `.msi` file and follow the installer prompts. The Windows Installer is signed with a code-signing certificate provided by the [SignPath Foundation](https://signpath.org/).
+
+    **Required dependency:** [Npcap](https://npcap.com/) must be installed before launching Sniffnet. See [Required dependencies](/guides/required-dependencies) for instructions.
+  </Tab>
+  <Tab title="macOS">
+    Download the DMG for your Mac's processor:
+
+    | Processor | Download |
+    |---|---|
+    | Intel | [Sniffnet\_macOS\_Intel.dmg](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_macOS_Intel.dmg) |
+    | Apple Silicon (M1/M2/M3/M4) | [Sniffnet\_macOS\_AppleSilicon.dmg](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_macOS_AppleSilicon.dmg) |
+
+    Open the `.dmg`, drag **Sniffnet** to your Applications folder, and launch it from there.
+
+    macOS ships with `libpcap` built in, so no extra packet-capture dependency is needed. See [Required dependencies](/guides/required-dependencies) if you run into any issues.
+  </Tab>
+  <Tab title="Linux">
+    Three package formats are available. Choose the one that matches your distribution and architecture.
+
+    **AppImage** — runs on any distribution without installation:
+
+    | Architecture | Download |
+    |---|---|
+    | amd64 | [Sniffnet\_LinuxAppImage\_amd64.AppImage](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxAppImage_amd64.AppImage) |
+    | arm64 | [Sniffnet\_LinuxAppImage\_arm64.AppImage](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxAppImage_arm64.AppImage) |
+    | i386 | [Sniffnet\_LinuxAppImage\_i386.AppImage](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxAppImage_i386.AppImage) |
+    | armhf | [Sniffnet\_LinuxAppImage\_armhf.AppImage](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxAppImage_armhf.AppImage) |
+
+    Make the AppImage executable and run it:
+
+    ```bash
+    chmod +x Sniffnet_LinuxAppImage_amd64.AppImage
+    ./Sniffnet_LinuxAppImage_amd64.AppImage
+    ```
+
+    **DEB** — for Debian, Ubuntu, and derivatives:
+
+    | Architecture | Download |
+    |---|---|
+    | amd64 | [Sniffnet\_LinuxDEB\_amd64.deb](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxDEB_amd64.deb) |
+    | arm64 | [Sniffnet\_LinuxDEB\_arm64.deb](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxDEB_arm64.deb) |
+    | i386 | [Sniffnet\_LinuxDEB\_i386.deb](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxDEB_i386.deb) |
+    | armhf | [Sniffnet\_LinuxDEB\_armhf.deb](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxDEB_armhf.deb) |
+
+    ```bash
+    sudo dpkg -i Sniffnet_LinuxDEB_amd64.deb
+    ```
+
+    **RPM** — for Fedora, RHEL, openSUSE, and derivatives:
+
+    | Architecture | Download |
+    |---|---|
+    | x86\_64 | [Sniffnet\_LinuxRPM\_x86\_64.rpm](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxRPM_x86_64.rpm) |
+    | aarch64 | [Sniffnet\_LinuxRPM\_aarch64.rpm](https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxRPM_aarch64.rpm) |
+
+    ```bash
+    sudo rpm -i Sniffnet_LinuxRPM_x86_64.rpm
+    ```
+
+    **Required dependencies:** `libasound2`, `libpcap0.8`, and `libfontconfig1` must be present. See [Required dependencies](/guides/required-dependencies) for installation commands.
+  </Tab>
+</Tabs>
+
+## Install from crates.io
+
+If you have the Rust toolchain installed, you can build and install Sniffnet directly from [crates.io](https://crates.io/crates/sniffnet):
+
+```bash
+cargo install sniffnet
+```
+
+This compiles Sniffnet from source. The same platform dependencies (Npcap on Windows, libpcap on Linux) still apply.
+
+## Docker
+
+A Docker image is available on the GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/gyulyvgc/sniffnet
+```
+
+See the [Docker guide](/guides/docker) for usage instructions, including how to pass a network interface into the container.
+
+## Next steps
+
+Once Sniffnet is installed, follow the [Quick start](/quickstart) guide to capture your first network traffic.

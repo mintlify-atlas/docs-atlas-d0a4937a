@@ -1,0 +1,105 @@
+---
+title: "IP blacklist"
+description: "Monitor and get alerted when traffic is detected from blacklisted IP addresses"
+---
+
+Sniffnet can watch a user-supplied list of IP addresses and flag any connections that involve them. This lets you detect traffic to or from known malicious hosts, blocked ranges, or any set of addresses you want to keep an eye on.
+
+When a blacklisted IP is detected:
+
+- The connection is **visually highlighted** in the Inspect page table.
+- An optional **sound notification** is triggered if the IP blacklist notification is enabled in Settings.
+
+<Note>
+Custom IP blacklists were added in the upcoming release.
+</Note>
+
+---
+
+## How to set up an IP blacklist
+
+<Steps>
+
+<Step title="Create a plain-text blacklist file">
+
+Create a file with one IP address per line. Both IPv4 and IPv6 addresses are supported. Lines that cannot be parsed as valid IP addresses are silently ignored, so you can include comments and blank lines freely.
+
+```text
+# Known malicious IPs
+185.220.101.1
+192.168.1.100
+
+# IPv6 addresses are also supported
+2001:db8::1
+fe80::99
+
+# Blank lines and comments are ignored
+```
+
+Save the file anywhere on your filesystem, for example `~/blocklist.txt`.
+
+</Step>
+
+<Step title="Point Sniffnet to the file">
+
+Open Sniffnet, go to **Settings → General**, and set the **IP blacklist path** field to the absolute path of your file (e.g., `/home/alice/blocklist.txt`).
+
+Sniffnet reads the file asynchronously when a capture starts. If the path is invalid or the file is empty, the blacklist is treated as inactive.
+
+</Step>
+
+<Step title="Enable the IP blacklist notification (optional)">
+
+To receive a sound alert whenever a blacklisted IP is seen, go to **Settings → Notifications** and enable the **IP blacklist** notification. You can also select the sound that plays.
+
+See [Notifications](/features/notifications) for more details on configuring notification behavior.
+
+</Step>
+
+</Steps>
+
+---
+
+## File format
+
+The blacklist file is a plain UTF-8 text file. Sniffnet parses it line by line using the following rules:
+
+- Each line is trimmed of leading and trailing whitespace.
+- Lines that parse as a valid `IpAddr` (IPv4 or IPv6) are added to the blacklist.
+- All other lines — including blank lines and comment lines starting with `#` — are skipped without error.
+
+```text
+# This is a comment — ignored
+
+8.8.8.8           # Valid IPv4 — added
+1.2.3.255         # Valid IPv4 — added
+::123             # Valid IPv6 — added
+fe80::99          # Valid IPv6 — added
+
+not-an-ip         # Invalid — ignored
+192.168.0.0/24    # CIDR ranges are NOT supported — ignored
+```
+
+<Warning>
+CIDR notation (e.g., `192.168.0.0/24`) is **not** supported. Each entry must be an exact IP address.
+</Warning>
+
+---
+
+## Using community blocklists
+
+You can point the IP blacklist path at any plain-text file that lists one IP address per line — including publicly maintained threat intelligence feeds.
+
+<Tip>
+Community-maintained IP blocklists such as those published by [abuse.ch](https://abuse.ch) or [Spamhaus](https://www.spamhaus.org) often provide plain-text exports that are compatible with Sniffnet's format. Download the list, save it locally, and set the path in Settings.
+</Tip>
+
+Keep in mind that external lists can be large. Sniffnet loads the entire file into memory at capture start, so very large lists (millions of entries) may increase startup time slightly.
+
+---
+
+## How Sniffnet uses the blacklist
+
+Internally, Sniffnet loads the file into a `HashSet<IpAddr>` at capture start. During analysis, every remote IP address observed in captured packets is checked against the set in O(1) time. There is no performance penalty during capture for moderately sized lists.
+
+If you update the file while a capture is running, the changes are **not** picked up automatically. Stop and restart the capture to reload the blacklist.

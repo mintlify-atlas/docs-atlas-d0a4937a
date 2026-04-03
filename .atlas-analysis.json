@@ -1,0 +1,84 @@
+{
+  "projectType": "general",
+  "projectName": "Sniffnet",
+  "projectDescription": "A cross-platform, open-source desktop application for comfortably monitoring your Internet traffic in real time.",
+  "theme": "palm",
+  "primaryColor": "#15a1f2",
+  "lightColor": "#0e1e3c",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/overview-page",
+              "features/inspect-page",
+              "features/notifications",
+              "features/filters",
+              "features/pcap-import-export"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/themes",
+              "customization/custom-themes",
+              "customization/language",
+              "customization/mmdb-databases"
+            ]
+          },
+          {
+            "group": "Configuration & CLI",
+            "pages": [
+              "configuration/settings",
+              "configuration/cli-arguments",
+              "configuration/ip-blacklist"
+            ]
+          },
+          {
+            "group": "Guides & Troubleshooting",
+            "pages": [
+              "guides/required-dependencies",
+              "guides/docker",
+              "guides/troubleshooting",
+              "guides/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time network traffic monitoring with live charts",
+    "Packet capture and analysis using libpcap/pcap",
+    "PCAP file import and export",
+    "Geolocation and ASN identification of remote hosts",
+    "6000+ upper-layer services, protocols, trojans, and worms identification",
+    "Custom notifications (data threshold, favorites, IP blacklist, remote webhooks)",
+    "BPF (Berkeley Packet Filter) traffic filtering",
+    "Thumbnail/mini mode for always-on monitoring",
+    "Fully customizable themes including community themes",
+    "25+ language translations",
+    "Cross-platform: Windows, macOS, Linux",
+    "Program/process network activity tracking"
+  ],
+  "publicApiSurface": [
+    "sniffnet --adapter [<NAME>]",
+    "sniffnet --config-path",
+    "sniffnet --restore-default",
+    "sniffnet --logs (Windows only)",
+    "Custom theme TOML format: primary, secondary, outgoing, text_body, text_headers, starred",
+    "Configuration file (TOML via confy): Settings, Notifications, Filters, ConfigDevice, ExportPcap"
+  ]
+}

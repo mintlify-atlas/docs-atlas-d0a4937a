@@ -1,0 +1,68 @@
+---
+title: "GeoIP & ASN databases"
+description: "Configure custom MaxMind-compatible MMDB databases for geolocation and ASN lookup of network hosts."
+---
+
+Sniffnet uses MMDB (MaxMind DB) database files to enrich network connection data with geographic and organizational context. Two types of databases are used: one for country/geolocation lookups and one for ASN (Autonomous System Number) lookups.
+
+## What the databases are used for
+
+**Country database** — Maps IP addresses to countries. Sniffnet uses this to display the country flag next to each remote host in the connections list and overview page.
+
+**ASN database** — Maps IP addresses to Autonomous System Numbers and organization names. Sniffnet uses this to show which ISP or organization owns a given IP address (for example, "AS15169 Google LLC").
+
+## Default databases
+
+Sniffnet bundles databases from [MaxMind's GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/) collection. These are loaded automatically if no custom paths are configured.
+
+<Note>
+  If the country or ASN MMDB path fields in Settings are left empty, Sniffnet uses the bundled databases. You only need to configure custom paths if you want to use updated or commercial versions of the databases.
+</Note>
+
+## Configuring custom databases
+
+<Steps>
+  <Step title="Obtain an MMDB file">
+    Download an MMDB-format database from a provider such as MaxMind or IPinfo. Both providers offer free tiers (see tips below).
+  </Step>
+  <Step title="Open Settings">
+    Launch Sniffnet and click the **Settings** icon to open the settings panel.
+  </Step>
+  <Step title="Go to the General tab">
+    Navigate to the **General** tab within Settings.
+  </Step>
+  <Step title="Set the database paths">
+    Enter the full file path to your MMDB file in the appropriate field:
+
+    - **Country MMDB path** — Path to your country/geolocation database file.
+    - **ASN MMDB path** — Path to your ASN database file.
+
+    You can set one or both paths independently. Leave a field empty to continue using the bundled database for that lookup type.
+  </Step>
+  <Step title="Restart the capture">
+    Restart any active capture session for the new database paths to take effect.
+  </Step>
+</Steps>
+
+## Supported database formats
+
+Sniffnet supports databases from both MaxMind and IPinfo:
+
+| Provider | Format | Notes |
+| -------- | ------ | ----- |
+| MaxMind | GeoLite2 / GeoIP2 MMDB | Standard MMDB format. |
+| IPinfo | MMDB | Supported since v1.3.1. IPinfo's schema differs slightly from MaxMind's and is handled automatically. |
+
+<Tip>
+  **MaxMind GeoLite2** databases are available for free with a MaxMind account registration at [maxmind.com](https://www.maxmind.com/). Updated weekly. Commercial GeoIP2 databases offer higher accuracy and more frequent updates.
+</Tip>
+
+<Tip>
+  **IPinfo** also offers free database downloads with registration at [ipinfo.io](https://ipinfo.io/). Their free tier includes country and ASN data suitable for most use cases.
+</Tip>
+
+## Why use a custom database?
+
+- **Freshness** — The bundled databases are included at build time. A separately downloaded database can be updated more frequently.
+- **Accuracy** — Commercial database editions (MaxMind GeoIP2, IPinfo Business) provide higher geolocation accuracy than the free GeoLite2 tiers.
+- **Privacy** — Using a local database means IP lookups never leave your machine, unlike cloud-based geolocation APIs.

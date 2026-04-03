@@ -1,0 +1,78 @@
+---
+title: "PCAP import & export"
+description: Import existing PCAP files for analysis or export live captures to PCAP format.
+---
+
+Sniffnet can both export packets from a live capture to a PCAP file and import existing PCAP files for offline analysis. Both workflows produce the same views — the Overview dashboard, Inspect table, and notifications all work identically whether the data comes from a live adapter or a file.
+
+<Tabs>
+  <Tab title="Export">
+    ## Exporting a capture to PCAP
+
+    When PCAP export is enabled, every packet captured during the session is written to a `.pcap` file in real time. The resulting file is compatible with Wireshark, `tcpdump`, and any other tool that reads standard PCAP format.
+
+    <Steps>
+      <Step title="Open Settings">
+        Click the gear icon in the application header to open Settings, then go to the **General** tab.
+      </Step>
+      <Step title="Enable PCAP export">
+        Toggle the PCAP export option on. You can do this before starting a capture or while a capture is already running.
+      </Step>
+      <Step title="Set the output file name">
+        Enter a file name in the text field. The default is `sniffnet.pcap`. Forward slashes and backslashes are automatically stripped from the file name to prevent directory traversal.
+
+        <Warning>
+        The file name must not contain `/` or `\`. Sniffnet removes these characters automatically, which may produce an unexpected file name if you include path separators.
+        </Warning>
+      </Step>
+      <Step title="Set the output directory">
+        Choose the directory where the file will be saved. The default is your home directory. Use the folder picker to select a different location.
+      </Step>
+      <Step title="Start or continue the capture">
+        If a capture is not yet running, click Start. If it is already running, the file begins receiving packets immediately after you enable the toggle.
+      </Step>
+    </Steps>
+
+    The full output path is displayed in the settings panel as `<directory>/<file name>`. If the file name field is left blank, Sniffnet uses `sniffnet.pcap`.
+
+    PCAP export was introduced in **v1.3.0**.
+  </Tab>
+
+  <Tab title="Import">
+    ## Importing a PCAP file
+
+    Instead of capturing from a live network adapter, you can point Sniffnet at an existing `.pcap` or `.pcapng` file. Sniffnet reads the file and processes every packet exactly as if it were coming from a live interface. All analysis features — charts, the Inspect table, host resolution, notifications — work the same way.
+
+    <Steps>
+      <Step title="Open the initial page">
+        If a capture is currently running, stop it first to return to the initial page.
+      </Step>
+      <Step title="Select File as the capture source">
+        On the initial page, switch the capture source from a network adapter to **File**.
+      </Step>
+      <Step title="Choose the PCAP file">
+        Use the file picker to select a `.pcap` or `.pcapng` file from your filesystem.
+      </Step>
+      <Step title="Apply filters (optional)">
+        If you want to restrict which packets are processed, enter a BPF expression in the filter panel before starting. See [Traffic filters](/features/filters) for syntax examples.
+      </Step>
+      <Step title="Start the analysis">
+        Click Start. Sniffnet reads through the file and populates all views. Processing speed depends on file size; large captures may take a moment to fully load.
+      </Step>
+    </Steps>
+
+    PCAP import was added in **v1.4.0**.
+
+    <Info>
+    Both `.pcap` (classic format) and `.pcapng` (PCAP Next Generation) files are supported.
+    </Info>
+  </Tab>
+</Tabs>
+
+## Pause and resume
+
+While a capture is running — whether from a live adapter or a PCAP file — you can pause and resume it at any time using the pause button in the application header. Pausing stops packet processing without ending the session. Statistics accumulated so far are preserved, and any in-progress PCAP export is flushed to disk.
+
+Resume continues processing from where you left off.
+
+Pause and resume were added in **v1.4.2**.

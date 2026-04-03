@@ -1,0 +1,79 @@
+---
+title: "Overview page"
+description: The main dashboard showing real-time network traffic statistics and charts.
+---
+
+The Overview page is the primary dashboard you see while a capture is running. It combines a live traffic rate chart, a donut chart of overall traffic breakdown, and ranked tables of the most active hosts, services, and programs — all updating continuously as packets arrive.
+
+<CardGroup cols={2}>
+  <Card title="Traffic rate chart" icon="chart-line">
+    A live area chart plots incoming and outgoing traffic intensity over time. Switch between bytes, bits, or packets using the data representation selector.
+  </Card>
+  <Card title="Donut chart" icon="chart-pie">
+    A donut chart shows the cumulative split of incoming traffic, outgoing traffic, and dropped packets since the capture started.
+  </Card>
+  <Card title="Top hosts" icon="globe">
+    The most active remote hosts are listed with country flags, domain names, ASN information, and proportional traffic bars. Up to 30 entries are shown.
+  </Card>
+  <Card title="Top services" icon="server">
+    The most active upper-layer services and protocols are ranked by traffic volume. Sniffnet identifies over 6,000 services, protocols, trojans, and worms.
+  </Card>
+</CardGroup>
+
+## Layout
+
+The Overview page is divided into three sections:
+
+**Top-left panel** — shows the active capture source (network adapter or file), the link type, assigned addresses, and any active BPF filter.
+
+**Top-right panel** — contains the live traffic rate chart. The title reads "Traffic rate" and the chart updates every second with spline interpolation for a smooth appearance.
+
+**Bottom panel** — a three-column report showing:
+
+- **Hosts** (two-thirds width): remote hosts ranked by total traffic. Each row shows a country flag, domain name or IP address, ASN info, and a proportional incoming/outgoing bar.
+- **Services** (one-third width): upper-layer services ranked by total traffic.
+- **Programs** (one-third width, when available): the local applications and processes responsible for generating traffic, shown with their icon and name.
+
+Each column has a sort toggle so you can order entries by most recent activity or by total volume.
+
+## Data representation
+
+You can switch the unit used throughout the Overview page using the selector in the top-left panel:
+
+| Option | Description |
+|--------|-------------|
+| Bytes  | Default. Displays B, KB, MB, GB, TB, or PB automatically scaled. |
+| Bits   | Displays b, Kb, Mb, Gb, Tb, or Pb. |
+| Packets | Displays the raw packet count with no scaling. |
+
+The selected representation applies to the chart, the donut legend, and all traffic bars.
+
+## Most active hosts
+
+Each host row includes:
+
+- **Country flag** — derived from the remote IP address using MaxMind or IPinfo geolocation databases. Hover the flag for country name and ASN details.
+- **Domain name** — resolved via reverse DNS, or the raw IP address if resolution is pending.
+- **Traffic bar** — a proportional bar split into incoming (colored) and outgoing segments, normalized against the busiest host in the list.
+- **Star button** — click to mark the host as a favorite. Favorite hosts can trigger notifications and be filtered in the Inspect page.
+
+Only the top 30 hosts by traffic are displayed. If there are more, a notice appears at the bottom of the list.
+
+## Programs panel
+
+<Info>
+The programs panel is available in the upcoming release. It shows which local applications and processes are generating network traffic, complete with application icons where available.
+</Info>
+
+When visible, the programs panel works identically to the services panel: entries are ranked by traffic volume, sortable, and clicking an entry filters the Inspect page to show only connections from that program.
+
+## Thumbnail mode
+
+Sniffnet can be minimized to a compact always-on-top thumbnail window. In thumbnail mode, the view shows:
+
+- The donut chart (incoming / outgoing / dropped totals)
+- The live traffic rate chart
+- Up to 4 top hosts with country flags
+- Up to 4 top services
+
+Thumbnail mode is useful for keeping an eye on traffic while working in other applications. To enter thumbnail mode, use the thumbnail button in the application header.

@@ -1,0 +1,96 @@
+---
+title: "Settings"
+description: "Configure Sniffnet's general, notification, and style settings through the GUI"
+---
+
+Sniffnet's settings are organized into three pages accessible from the settings panel: **General**, **Notifications**, and **Style**. Changes are persisted automatically when the application closes.
+
+## Configuration file
+
+Sniffnet uses the [`confy`](https://github.com/rust-cli/confy) crate to store settings as a TOML file on disk. To find where the file lives on your system, run:
+
+```bash
+sniffnet --config-path
+```
+
+You can edit the file directly, but it is safer to use the GUI. If a field contains an invalid value, Sniffnet replaces it with the default on next launch.
+
+To reset everything to factory defaults without opening the GUI, run:
+
+```bash
+sniffnet --restore-default
+```
+
+---
+
+## Settings sections
+
+<AccordionGroup>
+
+<Accordion title="General">
+
+| Setting | Description | Default |
+|---|---|---|
+| **Language** | Display language for the UI. 23 languages supported, including English, Chinese, Spanish, French, German, Japanese, and more. | English |
+| **Scale factor** | UI zoom level. Accepts values from `0.3` to `3.0`. You can also adjust zoom with keyboard shortcuts while the app is running. | `1.0` |
+| **Country MMDB path** | Absolute path to a custom MaxMind-compatible country geolocation database (`.mmdb`). Leave empty to use the bundled database. Supports both MaxMind and IPinfo formats. | *(empty — use bundled)* |
+| **ASN MMDB path** | Absolute path to a custom MaxMind-compatible ASN database (`.mmdb`). Leave empty to use the bundled database. | *(empty — use bundled)* |
+| **IP blacklist path** | Absolute path to a plain-text file of IP addresses to flag. See [IP blacklist](/configuration/ip-blacklist) for the file format. | *(empty — disabled)* |
+| **Color gradient** | Gradient style applied to the header, footer, and buttons. Options: `None` (solid color), `Mild` (subtle blend), `Wild` (high-contrast blend). | `None` |
+
+</Accordion>
+
+<Accordion title="Capture">
+
+These settings control how Sniffnet captures traffic. They can also be set from the initial page before starting a capture.
+
+| Setting | Description | Default |
+|---|---|---|
+| **Network adapter** | The network interface to capture from. Sniffnet lists all available adapters on your system; pick the one you want to monitor. | System default adapter |
+| **Capture source** | Choose between a **live adapter** (real-time capture) or a **PCAP file** (replay an existing capture file). | Live adapter |
+| **BPF filter** | A [Berkeley Packet Filter](https://www.tcpdump.org/manpages/pcap-filter.7.html) expression to restrict which packets are captured. For example, `tcp port 443` captures only HTTPS traffic. Leave empty to capture all traffic. | *(empty — capture all)* |
+
+<Note>
+BPF filtering happens at the capture layer before packets reach Sniffnet's analysis engine. It is the most efficient way to limit the scope of a capture.
+</Note>
+
+</Accordion>
+
+<Accordion title="Export">
+
+| Setting | Description | Default |
+|---|---|---|
+| **PCAP export** | Toggle to enable writing captured packets to a `.pcap` file in real time. | Disabled |
+| **Output file name** | File name for the exported PCAP (forward and backward slashes are stripped to prevent directory traversal). | `sniffnet.pcap` |
+| **Output directory** | Directory where the PCAP file is written. | `$HOME` |
+
+<Warning>
+Enabling PCAP export writes all captured packets to disk continuously. Make sure you have enough free space, especially for long-running captures on busy interfaces.
+</Warning>
+
+</Accordion>
+
+<Accordion title="Notifications">
+
+Sniffnet can emit sound and system notifications based on traffic events. See [Notifications](/features/notifications) for a full explanation of each notification type.
+
+| Notification | Description |
+|---|---|
+| **Volume** | Master volume for notification sounds (`0`–`100`). |
+| **Data threshold** | Fires when the amount of transferred data (sent + received) exceeds a configurable byte threshold within the reporting interval. |
+| **Favorites** | Fires when traffic is detected from a host you have marked as a favorite. |
+| **IP blacklist** | Fires when a connection is detected from an IP address in your blacklist file. Requires an IP blacklist path to be set in General settings. |
+| **Remote webhook** | Sends an HTTP POST to a configured URL when a notification event occurs. |
+
+</Accordion>
+
+<Accordion title="Style / Appearance">
+
+| Setting | Description | Default |
+|---|---|---|
+| **Built-in theme** | Choose from a set of built-in color themes: *A11y Dark*, *A11y Light*, *Dracula Dark*, *Dracula Light*, *Gruvbox Dark*, *Gruvbox Light*, *Nord Dark*, *Nord Light*, *Solarized Dark*, *Solarized Light*, *Yeti Dark*, *Yeti Light*. | A11y Dark |
+| **Custom theme file** | Absolute path to a TOML file that defines a fully custom theme. When set, this overrides the selected built-in theme. See the [custom themes documentation](/customization/custom-themes) for the file format. | *(empty — use built-in)* |
+
+</Accordion>
+
+</AccordionGroup>
